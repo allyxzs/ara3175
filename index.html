@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3175 · Template Filler with Saved Data</title>
+<meta name="description" content="Write a template with {{fields}} and fill it from saved data.">
+<style>:root{--bg:#1c1c14;--a1:#f59e0b;--a2:#a3e635;--ink:#fafaf9;--paper:#2e2e22}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="casefile">
+<header>
+<div class="icon" aria-hidden="true">🧩 🗂️</div>
+<p class="kicker">ARA 3175 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3175"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3175", "num": 3175, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Template Filler with Saved Data", "pt": "Preenchedor de Modelos com Dados Salvos", "es": "Rellenador de Plantillas con Datos Guardados"}, "tagline": {"en": "Write a template with {{fields}} and fill it from saved data.", "pt": "Escreva um modelo com {{campos}} e preencha com dados salvos.", "es": "Escribe una plantilla con {{campos}} y rellénala con datos guardados."}, "group": {"en": "Documents", "pt": "Documentos", "es": "Documentos"}, "tips": {"en": ["Templates save retyping the same fields.", "Number and index early; searching later is painful.", "Compare versions before overwriting anything."], "pt": ["Modelos evitam redigitar os mesmos campos.", "Numere e indexe cedo; procurar depois é doloroso.", "Compare versões antes de sobrescrever qualquer coisa."], "es": ["Las plantillas evitan reescribir los mismos campos.", "Numera e indexa pronto; buscar después es doloroso.", "Compara versiones antes de sobrescribir nada."]}, "toolTitle": {"en": "Template filler", "pt": "Preenchedor de modelos", "es": "Rellenador de plantillas"}, "toolDesc": {"en": "Detect {{fields}} in a template, fill a form and generate the final text.", "pt": "Detecta {{campos}} num modelo, gera formulário e produz o texto final.", "es": "Detecta {{campos}} en una plantilla, genera un formulario y el texto final."}, "toolJs": "\nconst STR={en:{template:\"Template - use {{field}} placeholders\",profile:\"Profile name\",saveProfile:\"Save profile\",load:\"Load\",del:\"Delete\",generate:\"Generate text\",copy:\"Copy result\",copied:\"Copied!\",result:\"Result\",fields:\"Detected fields\",none:\"No {{fields}} detected yet.\",example:\"Hello {{name}}, your meeting is on {{date}} at {{place}}.\"},pt:{template:\"Modelo - use {{campo}}\",profile:\"Nome do perfil\",saveProfile:\"Salvar perfil\",load:\"Carregar\",del:\"Excluir\",generate:\"Gerar texto\",copy:\"Copiar resultado\",copied:\"Copiado!\",result:\"Resultado\",fields:\"Campos detectados\",none:\"Nenhum {{campo}} detectado ainda.\",example:\"Olá {{nome}}, sua reunião é em {{data}} em {{local}}.\"},es:{template:\"Plantilla: usa {{campo}}\",profile:\"Nombre del perfil\",saveProfile:\"Guardar perfil\",load:\"Cargar\",del:\"Eliminar\",generate:\"Generar texto\",copy:\"Copiar resultado\",copied:\"¡Copiado!\",result:\"Resultado\",fields:\"Campos detectados\",none:\"Aún no se detectan {{campos}}.\",example:\"Hola {{nombre}}, tu reunión es el {{fecha}} en {{lugar}}.\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet st;try{st=JSON.parse(localStorage.getItem(NS+\"data\")||\"null\")}catch(e){st=null}\nif(!st||typeof st.template!==\"string\")st={template:s.example,values:{},profiles:{},result:\"\"};\nfunction save(){try{localStorage.setItem(NS+\"data\",JSON.stringify(st))}catch(e){}}\nfunction fields(){const out=[];const re=/\\{\\{\\s*([^{}]+?)\\s*\\}\\}/g;let m;while((m=re.exec(st.template))){const f=m[1].trim();if(f&&out.indexOf(f)<0)out.push(f)}return out}\nfunction render(){const fs=fields();\n let h='<label>'+esc(s.template)+'<textarea id=\"tpl\" rows=\"6\">'+esc(st.template)+'<\/textarea><\/label>';\n h+='<p><strong>'+esc(s.fields)+':<\/strong> '+(fs.length?fs.map(f=>'<span class=\"chip\">'+esc(f)+'<\/span>').join(\" \"):esc(s.none))+'<\/p><div class=\"grid2\">';\n fs.forEach(f=>{h+='<label>'+esc(f)+'<input type=\"text\" data-field=\"'+esc(f)+'\" value=\"'+esc(st.values[f]||\"\")+'\"><\/label>'});\n h+='<\/div><div class=\"row\"><button type=\"button\" id=\"gen\">'+esc(s.generate)+'<\/button><button type=\"button\" id=\"copy\">'+esc(s.copy)+'<\/button><span id=\"msg\" class=\"ok\"><\/span><\/div>';\n h+='<label>'+esc(s.result)+'<textarea id=\"res\" rows=\"6\" readonly>'+esc(st.result)+'<\/textarea><\/label>';\n h+='<div class=\"row\"><label>'+esc(s.profile)+'<input id=\"pname\" type=\"text\"><\/label><button type=\"button\" id=\"savep\">'+esc(s.saveProfile)+'<\/button><\/div><ul class=\"clean\">';\n Object.keys(st.profiles).forEach(p=>{h+='<li>'+esc(p)+' <button type=\"button\" class=\"ghost\" data-load=\"'+esc(p)+'\">'+esc(s.load)+'<\/button> <button type=\"button\" class=\"ghost\" data-delp=\"'+esc(p)+'\">'+esc(s.del)+'<\/button><\/li>'});\n h+='<\/ul>';el.innerHTML=h;\n const sync=()=>{st.template=el.querySelector(\"#tpl\").value;el.querySelectorAll(\"[data-field]\").forEach(i=>st.values[i.dataset.field]=i.value);save()};\n el.querySelector(\"#tpl\").onchange=()=>{sync();render()};\n el.querySelectorAll(\"[data-field]\").forEach(i=>i.onchange=sync);\n el.querySelector(\"#gen\").onclick=()=>{sync();st.result=st.template.replace(/\\{\\{\\s*([^{}]+?)\\s*\\}\\}/g,(m,f)=>st.values[f.trim()]||m);save();render()};\n el.querySelector(\"#copy\").onclick=()=>{const r=el.querySelector(\"#res\");r.select();if(navigator.clipboard)navigator.clipboard.writeText(r.value);else document.execCommand(\"copy\");el.querySelector(\"#msg\").textContent=s.copied};\n el.querySelector(\"#savep\").onclick=()=>{sync();const n=el.querySelector(\"#pname\").value.trim();if(n){st.profiles[n]={template:st.template,values:Object.assign({},st.values)};save();render()}};\n el.querySelectorAll(\"[data-load]\").forEach(b=>b.onclick=()=>{const p=st.profiles[b.dataset.load];if(p){st.template=p.template;st.values=Object.assign({},p.values);save();render()}});\n el.querySelectorAll(\"[data-delp]\").forEach(b=>b.onclick=()=>{delete st.profiles[b.dataset.delp];save();render()});\n}\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
